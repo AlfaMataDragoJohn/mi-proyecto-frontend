@@ -17,6 +17,13 @@ jobs:
       - name: Clonar repositorio
         uses: actions/checkout@v4
 
+      # --- PASO NUEVO: Convertir el repositorio a minúsculas ---
+      - name: Convertir nombre de repositorio a minúsculas
+        run: |
+          echo "REPO_LOWER=${GITHUB_REPOSITORY,,}" >> $GITHUB_ENV
+
+       Sirve para asegurarnos de que todo ghcr.io/... vaya en minúsculas.
+
       - name: Configurar Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -33,4 +40,5 @@ jobs:
           context: .
           file: ./Dockerfile
           push: true
-          tags: ghcr.io/${{ github.repository }}/frontend-app:latest
+          # Usamos ${{ env.REPO_LOWER }} en lugar de github.repository
+          tags: ghcr.io/${{ env.REPO_LOWER }}/frontend-app:latest
